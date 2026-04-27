@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokTools — TikTok Downloader & AI Creator Tools</title>
+  <meta name="description" content="Download TikTok videos without watermark, extract MP3 audio, and generate AI captions & hashtags. Free, fast, no signup required." />
+  <meta name="keywords" content="tiktok downloader, tiktok no watermark, tiktok mp3, download tiktok video, tiktok caption generator, tiktok hashtag generator" />
+  <meta property="og:title" content="TokTools — TikTok Creator Toolkit" />
+  <meta property="og:description" content="Download TikTok videos without watermarks. Generate AI captions & hashtags. Free creator tools." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://toktools.app/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Toast container ── -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo" aria-label="TokTools home">
+        <span class="logo-icon">◈</span>
+        <span>TokTools</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/tiktok-downloader">Downloader</a>
+        <a href="/tiktok-mp3-downloader">MP3</a>
+        <a href="/remove-watermark">No Watermark</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="badge">✦ Free Creator Toolkit</div>
+      <h1 class="hero-title">
+        The Only TikTok<br />
+        <span class="gradient-text">Toolkit You Need</span>
+      </h1>
+      <p class="hero-sub">Download videos without watermarks · Extract MP3 audio · Generate AI captions & hashtags</p>
+    </div>
+  </section>
+
+  <!-- ── Main App ── -->
+  <main class="app-container">
+
+    <!-- ── Downloader Card ── -->
+    <section class="card downloader-card" id="downloader">
+      <div class="card-header">
+        <span class="card-icon">↓</span>
+        <div>
+          <h2>Video Downloader</h2>
+          <p class="card-sub">Paste any TikTok link to download</p>
+        </div>
+      </div>
+
+      <div class="url-input-group">
+        <input
+          type="url"
+          id="tiktok-url"
+          class="url-input"
+          placeholder="https://www.tiktok.com/@user/video/..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn btn-primary" id="download-btn" aria-label="Download video">
+          <span class="btn-text">Download</span>
+          <span class="btn-spinner" hidden></span>
+        </button>
+      </div>
+
+      <!-- Format Tabs -->
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="video">
+          <span>🎬</span> Video (No Watermark)
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="audio">
+          <span>🎵</span> MP3 Audio
+        </button>
+      </div>
+
+      <!-- Result Area -->
+      <div class="result-area" id="result-area" hidden>
+        <div class="result-inner">
+          <div class="preview-section">
+            <img id="video-thumb" class="video-thumb" src="" alt="Video thumbnail" hidden />
+            <div class="preview-placeholder" id="preview-placeholder">
+              <span>🎬</span>
+            </div>
+          </div>
+          <div class="result-info">
+            <h3 id="video-title" class="video-title">Loading...</h3>
+            <div class="download-actions" id="download-actions-video">
+              <a id="dl-video-btn" class="btn btn-download" href="#" target="_blank" rel="noopener">
+                ⬇ Download Video (MP4)
+              </a>
+            </div>
+            <div class="download-actions" id="download-actions-audio" hidden>
+              <a id="dl-audio-btn" class="btn btn-download btn-audio" href="#" target="_blank" rel="noopener">
+                ⬇ Download Audio (MP3)
+              </a>
+            </div>
+            <p class="result-note" id="no-audio-note" hidden>Audio URL not available for this video.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── AI Tools Card ── -->
+    <section class="card ai-card" id="ai-tools">
+      <div class="card-header">
+        <span class="card-icon">✦</span>
+        <div>
+          <h2>AI Creator Tools</h2>
+          <p class="card-sub">Generate captions and hashtags instantly</p>
+        </div>
+      </div>
+
+      <!-- AI Sub-tabs -->
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" aria-selected="true" data-ai-tab="caption">
+          ✏️ Caption Generator
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-ai-tab="hashtags">
+          # Hashtag Generator
+        </button>
+      </div>
+
+      <!-- Caption Tab -->
+      <div class="ai-panel" id="panel-caption">
+        <label class="field-label" for="caption-input">Describe your video or paste your script</label>
+        <textarea
+          id="caption-input"
+          class="textarea"
+          rows="4"
+          placeholder="e.g. A quick cooking tutorial showing how to make spicy ramen at home with simple ingredients..."
+        ></textarea>
+        <button class="btn btn-ai" id="gen-caption-btn">
+          <span class="btn-text">✦ Generate Caption</span>
+          <span class="btn-spinner" hidden></span>
+        </button>
+        <div class="ai-result" id="caption-result" hidden>
+          <div class="ai-result-header">
+            <span class="ai-badge">AI Generated</span>
+            <button class="copy-btn" data-copy="caption-output" title="Copy to clipboard">Copy</button>
+          </div>
+          <p id="caption-output" class="ai-output"></p>
+        </div>
+      </div>
+
+      <!-- Hashtag Tab -->
+      <div class="ai-panel" id="panel-hashtags" hidden>
+        <label class="field-label" for="hashtag-input">Describe your content niche or topic</label>
+        <textarea
+          id="hashtag-input"
+          class="textarea"
+          rows="4"
+          placeholder="e.g. Fitness workout for beginners at home, no equipment needed, motivation and health..."
+        ></textarea>
+        <button class="btn btn-ai" id="gen-hashtag-btn">
+          <span class="btn-text">✦ Generate Hashtags</span>
+          <span class="btn-spinner" hidden></span>
+        </button>
+        <div class="ai-result" id="hashtag-result" hidden>
+          <div class="ai-result-header">
+            <span class="ai-badge">AI Generated</span>
+            <button class="copy-btn" data-copy="hashtag-output" title="Copy to clipboard">Copy</button>
+          </div>
+          <div id="hashtag-output" class="hashtag-cloud"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Features strip ── -->
+    <section class="features">
+      <div class="feature">
+        <span class="feature-icon">⚡</span>
+        <strong>Lightning Fast</strong>
+        <p>Downloads start in seconds</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">◉</span>
+        <strong>No Watermark</strong>
+        <p>Original quality, clean video</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✦</span>
+        <strong>AI-Powered</strong>
+        <p>Smart captions & hashtags</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">∞</span>
+        <strong>Unlimited Free</strong>
+        <p>No signup or limits</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">◈</span> TokTools
+      </div>
+      <div class="footer-links">
+        <a href="/tiktok-downloader">TikTok Downloader</a>
+        <a href="/tiktok-mp3-downloader">MP3 Downloader</a>
+        <a href="/remove-watermark">Remove Watermark</a>
+        <a href="/download-tiktok-video">Download Video</a>
+      </div>
+      <p class="footer-copy">© 2025 TokTools. Not affiliated with TikTok / ByteDance.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

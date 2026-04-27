@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toktools.app/sitemap.xml
+
+Disallow: /api/
+Disallow: /download/
